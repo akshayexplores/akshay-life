@@ -1,0 +1,77 @@
+---
+title: "Parallel Agents Need One Trunk and One Owner"
+category: "Artificial Intelligence"
+type: "insight"
+status: "published"
+slug: "04-parallel-agents-need-one-trunk-and-one-owner"
+excerpt: "For about a fortnight I ran coding agents four and five at a time — separate sessions on separate parts of one product, each with its own brief, all of them…"
+date: "2026-12-07"
+tags:
+  - "insight"
+  - "artificial-intelligence"
+  - "agents"
+  - "orchestration"
+  - "code-review"
+  - "privacy"
+  - "delegation"
+publishedAt: "2026-12-07"
+---
+# Parallel Agents Need One Trunk and One Owner
+
+For about a fortnight I ran coding agents four and five at a time — separate sessions on separate parts of one product, each with its own brief, all of them working while I moved between other things. It worked, in the sense that an amount of code got written that I could not have written. It also produced a class of failure I had not seen before, because it only exists when more than one agent is editing the same world.
+
+The throughput is real. What I had not priced is that **parallelism converts a coding problem into an integration problem, and nobody is assigned to the integration.**
+
+## Two agents editing the same files will each be right
+
+The first instance was almost comic. Two sessions were working on the same feature from different angles. Both produced working code. Both passed their own tests. They had edited overlapping files, and merging either one independently would have silently discarded the other's work.
+
+Neither agent was wrong. Neither had any way to know. An agent's context is its own session; it cannot see a sibling's uncommitted changes, and it will report completion in the same confident register whether or not its work survives contact with the branch.
+
+So the contract I now want before fanning out:
+
+- **One integration branch.** Every parallel session targets the same trunk, and the combine step is a named piece of work with a named owner, not something that happens implicitly at merge time.
+- **An explicit owner per file or per surface.** Two agents touching one module is the thing to prevent, not the thing to resolve afterwards.
+- **A nothing-lost review on the combine.** When I did this properly — four branches combined deliberately, with a review whose job was specifically to check that nothing from any branch had been dropped — it caught a permission-toggle field that had gone missing in the merge. That field was the difference between a feature being optional and being on for everybody.
+
+The merge review is the step I would cut first under time pressure and the one that has paid for itself every time.
+
+## Agents disagree about defaults, and the disagreement is invisible
+
+A subtler version, from an overnight port where I had delegated a rewrite to subagents and gone to sleep. In the morning the reports conflicted: one described the permission model as asking before acting, another described it as preserving the original full-access behaviour.
+
+That is not a merge conflict. It is a **specification conflict discovered after implementation**, and it is the one I would least likely catch by reading code, because each session's code is internally consistent with its own reading of the brief. Two correct implementations of two different products.
+
+The rule: **decide the defaults that govern behaviour — permissions, approval gates, what happens on first run — in writing, before the fan-out, and make each session restate them.** For anything touching permissions, the test is not that tests pass; it is exercising the default path once on a real machine and seeing what it actually asks.
+
+## Privacy rules have to cover what the agents produce, not just what they read
+
+This is the finding I would most want to pass on, because it nearly shipped.
+
+The product keeps sensitive material local by design, and the feature being built derived labels for work items from that material. The source data was handled correctly. What the review caught was that **words from private meetings were leaking into the examples used to train the labelling step** — a secondary path, well downstream of the feature everyone was looking at, where derived artefacts carried content the primary design had carefully contained.
+
+Every rule I had written was about the original notes. None of them said anything about labels, summaries, embeddings, learning examples or anything else generated *from* those notes. The same review pass later found an erase-everything routine that removed the source records and left derived task words behind — the same gap arriving from the opposite direction.
+
+> **A privacy guarantee stated over inputs is not a guarantee at all. It has to range over derived artefacts, caches, learning examples, labels and deletion paths, or it is a guarantee about the one path you happened to think about.**
+
+The generalisable test is a question: for each thing the system generates from protected data, where does it live, who can see it, and does deleting the source delete it too? I could not have answered that for my own product until a review asked.
+
+## The bottleneck moves to me, and it moves immediately
+
+The flattering story about running many agents is that it multiplies output. The accurate story from this fortnight is that **it multiplies output until it hits the first thing only a human can sign, and then everything queues behind that.**
+
+In one week the blocked items were: an access approval on someone else's laptop, a developer identity nobody could establish ownership of, a tool procurement decision waiting on a budget holder, six functional owners I had not named, and a release gate that needed my eyes on a combined branch. None of those are engineering problems. Every one of them stalled work that was otherwise finished.
+
+Two consequences I have actually adopted:
+
+**Agents prepare, humans dispatch — for anything that reaches another person.** Communications, money, access, legal wording and anything with commercial reach get drafted for review rather than sent. The failure mode I am guarding against is not a bad draft; it is a correct-looking draft going out with authority I never granted.
+
+**Batch the human decisions instead of starting more parallel work.** My instinct when blocked on an approval is to open another thread, which is exactly wrong: it adds to the queue behind the same gate. The better move is to collect the week's pending decisions into one short list and clear them in a sitting.
+
+## The honest counterweight
+
+Some of this reads as an argument against parallelism, and I do not believe that. The fortnight's output was genuinely larger, and two of the best catches — the leaking labels, the dropped permission field — came from using a *separate* agent as an adversarial reviewer, which is itself parallelism. Independent review by something that did not write the code is the strongest quality mechanism I have.
+
+The real claim is narrower: **the coordination cost of N agents is not zero and does not scale down.** Branch discipline, an ownership map, a written defaults contract and a combine review are the overhead, and below some N the overhead exceeds the gain. I do not know where that line is. I know that at four or five sessions on one codebase I was spending a meaningful share of my own attention being the integration layer, and that attention was the scarce resource in the first place.
+
+The counterpoint I cannot dismiss: a single agent working sequentially on a well-ordered queue would have produced less code and needed none of this apparatus, and I have not tested whether the extra code was worth the extra governance. That comparison is worth running deliberately rather than assuming.

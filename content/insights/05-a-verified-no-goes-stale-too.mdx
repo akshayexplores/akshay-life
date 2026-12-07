@@ -1,0 +1,77 @@
+---
+title: "A Verified No Goes Stale Too"
+category: "Artificial Intelligence"
+type: "insight"
+status: "published"
+slug: "05-a-verified-no-goes-stale-too"
+excerpt: "This is the sixth instalment of 01-Built Is Not Sent, and Sent Is Not Received and belongs to that essay rather than standing on its own. It lives in a…"
+date: "2026-12-07"
+tags:
+  - "insight"
+  - "artificial-intelligence"
+  - "agents"
+  - "verification"
+  - "delegation"
+  - "systems-of-record"
+  - "continuation"
+publishedAt: "2026-12-07"
+---
+# A Verified No Goes Stale Too
+
+This is the sixth instalment of 01-Built Is Not Sent, and Sent Is Not Received and belongs to that essay rather than standing on its own. It lives in a separate file only because the parent has grown past what my sync can rewrite in one pass; read it as the next section, not as a new argument. Everything here assumes the parent's vocabulary — the chain from *scheduled* to *acted on*, the distinction between an assertion and a receipt, and the per-field audit.
+
+## The mirror case
+
+Five instalments of that essay are about false positives: believing a thing is done when it is not. This one caught me in the opposite direction, which I had not defended against at all.
+
+On a Friday I did exactly what the discipline prescribes. An agent reported that it had been unable to send an invoice. Rather than take that at face value, I opened the ledger and read the machine-written field — not the status column, the *emailed* flag. It said not emailed. That was correct. I wrote the task down for the next day: send it.
+
+By the time I read that task, the invoice had gone out. It was emailed late that same night, to all three named recipients, with a timestamp. Had I acted on my own carefully verified note the next morning, I would have resent a live invoice to a client's finance function — the precise embarrassment the parent essay exists to prevent, arrived at *through* the discipline rather than in spite of it.
+
+So the framework had a blind spot shaped exactly like its own strength. I had built a defence against *a claim that something is done* and none at all against *a verified finding that something is not done*. The asymmetry I had assumed is false. I had been treating a negative as the safe direction, because acting on it means doing the work, and doing the work twice felt like the harmless failure. It is not harmless when the work is external and the second copy reaches a client.
+
+> **A verified negative decays at exactly the same rate as a stale assertion. A receipt is a fact about a moment, not a standing condition, and that holds whichever way it points.**
+
+The operational consequence is small and cheap: **the check belongs next to the act, not next to the plan.** A verification performed the evening before is an input to writing the task, not a substitute for looking again immediately before executing it. For anything outbound the second lookup costs ten seconds.
+
+## Paid is not provisioned
+
+The clearest chain of the fortnight, and I got it wrong for four consecutive days.
+
+A domain of mine was expiring. An earlier card had failed, so I registered a new mandate with the registrar; the next day the bank debited the amount and emailed a successful-payment alert. That alert is a genuine receipt — machine-written, event-driven, production world, correctly dated, about real money. And it is a receipt about **the bank's transfer**, not about the registrar's expiry date.
+
+For four days the task "verify the renewal" carried forward in my own record while a legitimate payment confirmation sat in my inbox looking exactly like closure. The only surface that could settle it — the registrar's own expiry field — went unopened past the original expiry date.
+
+Another rung, and it generalises well beyond domains: **mandate → charged → provisioned.** A successful payment to a vendor is evidence that money moved. Whether the vendor then did the thing is a separate record, held by the vendor. That gap is where subscriptions silently lapse.
+
+## Ending a thing is not undoing it
+
+Same fortnight, adjacent case. I cancelled a test subscription and received a cancellation email within the hour — unambiguous, immediate, correct. The refund of the same payment then failed, twice, for an unrelated operational reason on my side, and was still unresolved two weeks later with a deadline attached.
+
+Cancellation is a terminating action. A refund is a reversing action. They share a subject and nothing else, and my notes had to be corrected twice because the cancellation receipt kept reading as though the money question were closed. **A receipt for the end of a relationship says nothing about restitution.**
+
+## A receipt can omit the field that identifies its subject
+
+A platform store emailed to say my submission had been successfully processed. A real receipt: machine-written, event-driven, production, correctly dated. It named the product identifier. It did not name the submission, and it did not name the version — and the only question I had was *which build is live*, because a package built hours earlier had been found to be missing a fix and a replacement had been prepared but not confirmed as uploaded.
+
+This is the object-identity problem from the parent essay in a new and more irritating form. There I had two records and could not establish they described the same object. Here I have one record, certainly about a real event, that simply does not say which artefact. So the per-field audit takes a fourth question, the cheapest of the set: **does this receipt identify the thing it is about, specifically enough to act on?** A confirmation that something was processed, with no version, is a receipt whose subject is blank.
+
+## Merged is not released, and the actor field is a precondition
+
+Two repositories, one morning. The first: a pull request merged to the trunk and a preview environment marked ready, which I nearly recorded as a release. Familiar rung, no new lesson — except that a working preview URL is the most convincing non-release there is.
+
+The second is the interesting one. A deployment was blocked outright because the commit could not be associated with a verified account; the authoring identity belonged to a machine-local address rather than a linked user. Nothing was wrong with the code. The platform refused to ship it because it could not establish **who**.
+
+In the parent essay I noted, with some irritation, that a view event is a receipt about an access and not about a person, and that the actor is the field receipts tend to lack. Here a system treated that missing field as disqualifying and halted a release over it. **The actor field is not a nicety the records happen to omit; it is a precondition, and at least one layer of my own stack enforces it more strictly than I do.** That is a humbling correction to make about my own framework, and the practical read is that identity belongs in the ladder: **authored-by-a-verified-identity → merged → previewed → released.**
+
+## Two smaller ones, for an honest count
+
+Login credentials for a client's telephony platform were forwarded to me, and I caught myself treating that as the dependency cleared. Received credentials, a configured API, and one completed end-to-end call are three states; only the third was what the demo needed, and I had let the first stand in for it when I committed to a date.
+
+And in a separate account recovery, a successful login said nothing about ownership. The session worked, while the page, the advertising account and the developer status sat under different portfolios with different roles, one of them suspended. **Access is not ownership, and a working password is a receipt about authentication only.**
+
+## What this instalment does not resolve
+
+The parent essay already conceded that the failure has migrated from knowing to doing, and this fortnight supports that reading rather than softening it. Every item above was caught — and the domain renewal still ran past its expiry date with the answer sitting one click away for four days. A sharper epistemology produced a more accurate list of things I did not do.
+
+The counterweight I want on the record: this body of rules is now large enough that it has its own failure mode. Four questions per field, a direction, a world, a timestamp, an actor and an object identity is not a discipline anyone runs from memory on a Tuesday. **At some point the right artefact stops being another distinction and becomes a short checklist attached to the three or four acts that actually carry risk** — an outbound send, a payment, a release, a privacy claim. I have spent six instalments sharpening the seeing. The next useful move is almost certainly not a seventh.
