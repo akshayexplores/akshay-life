@@ -5,7 +5,7 @@ type: "insight"
 status: "published"
 slug: "01-getting-paid-is-a-design-problem"
 excerpt: "I have spent months treating late payment as a relationship problem. Chase harder, word the reminder better, book another call with the person who can unstick…"
-date: "2026-12-20"
+date: "2026-12-21"
 tags:
   - "insight"
   - "finance"
@@ -14,7 +14,7 @@ tags:
   - "consulting"
   - "cash-flow"
   - "operations"
-publishedAt: "2026-12-20"
+publishedAt: "2026-12-21"
 ---
 # Getting Paid Is a Design Problem
 
@@ -69,3 +69,19 @@ So the thing I would tell myself three months ago: **stop optimising the chase.*
 None of this touches the real problem, which is concentration. When one client is most of your revenue, their payment timing is your solvency, and no amount of invoice hygiene changes that arithmetic. A well-designed invoice from a supplier who cannot afford to be firm is still a well-designed invoice that gets paid late.
 
 The mechanics reduce the friction and remove your own errors from the equation. They do not give you leverage. Leverage is a second client.
+
+## The chase is a trigger condition, not a task
+
+I closed the original essay by telling myself to stop optimising the chase, because a chase is what you do when the design failed. I meant it as an argument for working upstream. This stretch taught me the sharper version, which is that **the chase is itself a design surface, and I had not designed it at all.**
+
+Three things happened in the same week. A reminder fired telling me to go after two invoices, both of which had been paid in full — one of them more than six weeks earlier. The reminder had been generated from a task list, so its trigger condition was a date I had typed, and the ledger was never consulted at any point between writing the reminder and it arriving in front of me. Had I acted on it, I would have asked a client who had already paid to pay again. That costs real trust and buys nothing, and the only reason it did not happen is that I happened to read the books that evening.
+
+The second was worse, and it is the one I want recorded plainly. A client asked to pause an engagement, saying in the same message that he believed all outstanding invoices were settled. I treated that as a claim to verify later. When I did verify it, the books showed he had been right the whole time — the invoice had cleared weeks before. A two-minute read on the first day would have ended the disagreement before it became a pause. **Being wrong about whether someone has paid you is a different order of mistake from being slow to invoice them.** One is an administrative slip. The other tells a client you think they are the kind of person who does not pay, and no amount of later correction fully retrieves that.
+
+The third is the mirror image. A large invoice sat past its due date with the reminder counter reading zero. Not misfired — never configured. The accounting system has automatic reminders, the capability was always there, and nobody had switched it on for that invoice, which meant the entire collection process for the single biggest receivable on the books was *me remembering*. So in one week I had reminders firing on invoices that were paid and no reminders at all on the one that was not. Both failures have the same cause: the trigger condition was never attached to the money.
+
+So, the fifth mechanical decision, and it belongs beside timing, referencing, reconciliation and evidence:
+
+**Attach the chase to the balance, never to the calendar.** A reminder whose condition is a date is overhead — it will fire whether or not it should, and someone has to check the ledger anyway to find out which. A reminder whose condition is *balance still outstanding on day N* is a control: it cannot fire on a settled invoice, and it cannot fail to fire on an unsettled one. The practical form is that the dunning schedule gets configured at invoice creation, in the same pass as the date and the reference number, and the reminder reads the live balance as its gate. That is a once-per-invoice decision that replaces a recurring human one, which is the shape I argued for throughout the rest of this essay and had somehow not applied to collections themselves.
+
+And one addition to the counterweight. I wrote that none of this touches concentration, and that leverage is a second client. In a single week one engagement was paused and the largest receivable went past due, and the two events were unrelated. That is the arithmetic the counterweight describes, arriving as a specific Tuesday rather than a principle, and it is still the only part of this that invoice hygiene cannot fix.
