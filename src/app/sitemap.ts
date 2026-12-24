@@ -4,7 +4,7 @@ import { getAllInsights } from "@/lib/mdx"
 const SITE = "https://akshay.life"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/darshana", "/krama", "/kriya", "/tools", "/about"].map((r) => ({
+  const staticRoutes = ["", "/darshana", "/krama", "/kriya", "/tools", "/about", "/frametake"].map((r) => ({
     url: `${SITE}${r}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,

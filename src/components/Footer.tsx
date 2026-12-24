@@ -22,6 +22,7 @@ export default function Footer() {
             <Link href="/kriya" className="meta">Kriyā</Link>
             <Link href="/tools" className="meta">Tools</Link>
             <Link href="/about" className="meta">About</Link>
+            <Link href="/frametake" className="meta">FrameTake</Link>
           </div>
 
           <div className="flex flex-wrap gap-x-10 gap-y-2">
